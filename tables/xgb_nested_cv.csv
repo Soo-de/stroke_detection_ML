@@ -1,0 +1,6 @@
+dış kat,dengeleme,n_estimators,learning_rate,max_depth,min_child_weight,iç CV PR-AUC,dış kat PR-AUC
+1,yok,200,0.03,1,1,0.2227,0.1834
+2,yok,100,0.03,1,1,0.2194,0.2054
+3,scale_pos_weight,50,0.03,2,1,0.2516,0.1498
+4,yok,100,0.03,1,1,0.1831,0.2948
+5,yok,100,0.03,1,1,0.2068,0.2422

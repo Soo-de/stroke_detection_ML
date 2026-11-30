@@ -1,0 +1,8 @@
+,cv_oof,test
+recall,0.8007,0.8182
+precision,0.1404,0.1442
+f1,0.2389,0.2451
+specificity,0.5334,0.5348
+roc_auc,0.7187,0.7682
+pr_auc,0.2015,0.2484
+accuracy,0.5567,0.5596

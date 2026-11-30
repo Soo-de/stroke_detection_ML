@@ -1,0 +1,3 @@
+model,pr_auc (CV ± std),recall,precision,f1,roc_auc,accuracy,pr_auc_train,fark (train - cv)
+FE açık (28 sütun),0.225 ± 0.030,0.0,0.0,0.0,0.722,0.913,0.24,0.015
+FE kapalı (17 sütun),0.218 ± 0.030,0.0,0.0,0.0,0.721,0.913,0.237,0.019

@@ -1,0 +1,17 @@
+hasta,koşul,ağırlık
+caught,AGE > 57.00,0.0708
+caught,SYSBP > 144.00,0.0226
+caught,0.00 < PREVHYP <= 1.00,0.0204
+caught,CIGPDAY <= 0.00,-0.0087
+caught,PREVCHD <= 0.00,-0.0077
+caught,68.00 < HEARTRTE <= 75.00,0.006
+caught,DIABETES <= 0.00,-0.0054
+caught,PREVMI <= 0.00,-0.0029
+missed,DIABP <= 75.00,-0.0265
+missed,PREVHYP <= 0.00,-0.0214
+missed,49.00 < AGE <= 57.00,0.0133
+missed,SYSBP <= 117.50,-0.0112
+missed,PREVCHD <= 0.00,-0.0092
+missed,CIGPDAY <= 0.00,-0.0084
+missed,DIABETES <= 0.00,-0.0066
+missed,68.00 < HEARTRTE <= 75.00,0.0064

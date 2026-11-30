@@ -1,0 +1,6 @@
+dış kat,dengeleme,n_estimators,learning_rate,num_leaves,min_child_samples,iç CV PR-AUC,dış kat PR-AUC
+1,yok,200,0.01,4,50,0.2297,0.1824
+2,yok,400,0.01,2,50,0.2239,0.2068
+3,yok,400,0.01,2,50,0.2518,0.1468
+4,yok,100,0.01,3,50,0.1876,0.3101
+5,yok,200,0.01,2,50,0.2111,0.2335
