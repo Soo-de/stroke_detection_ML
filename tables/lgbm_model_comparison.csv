@@ -1,3 +1,3 @@
 model,CV PR-AUC (± std),CV ROC-AUC,train - CV (PR-AUC),eşik,test PR-AUC,test ROC-AUC,test recall,test precision,test F1,test accuracy,yakalanan,kaçırılan,yanlış alarm
 LightGBM,0.225 ± 0.030,0.722,0.015,0.071,0.248,0.768,0.818,0.144,0.245,0.56,63,14,374
-XGBoost,0.216 ± 0.028,0.721,0.018,0.069,0.24,0.765,0.818,0.145,0.246,0.562,63,14,372
+XGBoost,0.221 ± 0.027,0.721,0.022,0.068,0.26,0.765,0.818,0.148,0.25,0.571,63,14,364

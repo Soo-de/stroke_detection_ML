@@ -1,5 +1,0 @@
-model,surum,cv_pr_auc,test_pr_auc,test_roc_auc,test_recall,yanlis_alarm,esik,parametreler
-XGBoost,eski,"0,221 ± 0,030",0.247,0.769,0.818,377,0.071,"yok; 100 ağaç, lr 0.03, max_depth 1, min_child_weight 1"
-XGBoost,yeni,0.221 ± 0.027,0.26,0.766,0.818,364,0.068,"yok; 50 ağaç, lr 0.1, max_depth 1, min_child_weight 5"
-LightGBM,eski,"0,223 ± 0,030",0.254,0.77,0.818,374,0.072,"yok; 400 ağaç, lr 0.005, num_leaves 2, min_child_samples 50"
-LightGBM,yeni,0.225 ± 0.030,0.248,0.768,0.818,374,0.071,"yok; 1600 ağaç, lr 0.002, num_leaves 2, min_child_samples 50"

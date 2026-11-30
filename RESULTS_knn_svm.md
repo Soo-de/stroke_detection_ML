@@ -359,7 +359,7 @@ Tansiyon grubunun toplam payı %12,1, AGE %33,2.
 
 ## Önceki çalıştırmalarla karşılaştırma
 
-Eski değerler ekibin önceki çalıştırmalarından, yeniler bu final çalıştırmadandır (Python 3.13 ve `requirements.txt` sürümleri). Aynı tablo `tables/knn_svm_old_vs_new.csv` dosyasındadır.
+Eski değerler ekibin önceki çalıştırmalarından, yeniler bu final çalıştırmadandır (Python 3.13 ve `requirements.txt` sürümleri). Aynı tablo `tables/old_vs_new.csv` dosyasındadır.
 
 | Model | Çalıştırma | CV PR-AUC | Test PR-AUC | Test ROC-AUC | Test recall | Yanlış alarm | Seçilen ayar |
 |---|---|---|---|---|---|---|---|

@@ -274,7 +274,7 @@ Not: RF gridinde `balanced_subsample` ve `max_features=0.5` süre için dışar�
 
 ## Önceki çalıştırmalarla karşılaştırma
 
-Eski değerler ekibin önceki çalıştırmalarından, yeniler bu final çalıştırmadandır (Python 3.13 ve `requirements.txt` sürümleri). Aynı tablo `tables/dt_rf_old_vs_new.csv` dosyasındadır.
+Eski değerler ekibin önceki çalıştırmalarından, yeniler bu final çalıştırmadandır (Python 3.13 ve `requirements.txt` sürümleri). Aynı tablo `tables/old_vs_new.csv` dosyasındadır.
 
 | Model | Çalıştırma | CV PR-AUC | Test PR-AUC | Test ROC-AUC | Test recall | Yanlış alarm | Seçilen ayar |
 |---|---|---|---|---|---|---|---|
