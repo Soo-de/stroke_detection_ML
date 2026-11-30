@@ -1,0 +1,4 @@
+model,ROC-AUC doğru (SMOTE kat içinde),ROC-AUC yanlış (SMOTE CV'den önce),recall doğru,recall yanlış
+LR,0.684,0.784,0.542,0.723
+KNN,0.686,0.843,0.719,0.928
+RF,0.701,0.791,0.556,0.712

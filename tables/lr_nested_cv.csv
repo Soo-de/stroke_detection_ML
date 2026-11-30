@@ -1,0 +1,6 @@
+dış kat,dengeleme,penalty,C,iç CV PR-AUC,dış kat PR-AUC
+1,none,l1,0.1,0.229,0.176
+2,class_weight,l2,0.001,0.211,0.207
+3,class_weight,l2,0.1,0.241,0.138
+4,class_weight,l1,0.01,0.195,0.31
+5,none,l1,10.0,0.211,0.218

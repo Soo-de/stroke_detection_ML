@@ -1,0 +1,6 @@
+dış kat,dengeleme,var_smoothing,iç CV PR-AUC,dış kat PR-AUC
+1,smote,1000.0,0.214,0.17
+2,smote,1000.0,0.2,0.202
+3,smote,100.0,0.228,0.134
+4,smote,100.0,0.187,0.307
+5,smote,1000.0,0.199,0.216

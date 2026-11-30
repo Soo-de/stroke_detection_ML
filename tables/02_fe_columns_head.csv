@@ -1,0 +1,6 @@
+,SYSBP,DIABP,BMI,DIABETES,PREVHYP,PREVCHD,pulse_pressure,mean_arterial_pressure,bp_stage,bmi_category,comorbidity_count
+0,139.5,89.0,29.38,0,0,0,50.5,105.83333333333333,stage1,overweight,0
+1,127.0,79.0,23.5,0,0,0,48.0,95.0,elevated,normal,0
+2,150.0,89.0,21.11,0,0,0,61.0,109.33333333333333,stage2,normal,0
+3,137.0,70.0,24.83,0,0,0,67.0,92.33333333333333,stage1,normal,0
+4,148.0,95.0,23.72,0,0,0,53.0,112.66666666666667,stage2,normal,0

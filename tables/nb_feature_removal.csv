@@ -1,0 +1,7 @@
+çıkarılan,kalan sütun,PR-AUC (CV ± std),ROC-AUC,eşik (%80 recall),recall (OOF),precision (OOF),1000 kişide yanlış alarm
+Hiçbiri (final model),28,0.197 ± 0.028,0.7,0.063,0.801,0.129,471
+AGE,27,0.184 ± 0.027,0.677,0.062,0.801,0.118,521
+AGE + comorbidity_count (bileşenler kalır),26,0.183 ± 0.030,0.67,0.065,0.801,0.112,553
+AGE + eşlik eden hastalık (count + 3 bileşeni),23,0.182 ± 0.030,0.667,0.065,0.801,0.111,557
+Tansiyon kümesi,20,0.171 ± 0.020,0.707,0.078,0.801,0.135,445
+AGE + tansiyon kümesi,19,0.147 ± 0.017,0.657,0.077,0.801,0.114,539

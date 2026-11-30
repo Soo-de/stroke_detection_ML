@@ -1,0 +1,19 @@
+model,seçenek,PR-AUC (CV ± std),fark,kat,ROC-AUC,yanlış alarm/1000
+LR,hepsi,0.199 ± 0.023,(referans),,0.717,442
+LR,pulse_pressure çıkınca,0.199 ± 0.023,+0.001,4/5,0.717,443
+LR,mean_arterial_pressure çıkınca,0.200 ± 0.023,+0.001,5/5,0.717,446
+LR,comorbidity_count çıkınca,0.199 ± 0.023,-0.000,2/5,0.717,442
+LR,bp_stage çıkınca,0.203 ± 0.020,+0.004,3/5,0.72,444
+LR,bmi_category çıkınca,0.204 ± 0.025,+0.005,5/5,0.723,439
+RF,hepsi,0.221 ± 0.033,(referans),,0.712,456
+RF,pulse_pressure çıkınca,0.212 ± 0.024,-0.010,1/5,0.715,452
+RF,mean_arterial_pressure çıkınca,0.211 ± 0.027,-0.011,1/5,0.713,451
+RF,comorbidity_count çıkınca,0.214 ± 0.027,-0.007,1/5,0.711,454
+RF,bp_stage çıkınca,0.207 ± 0.023,-0.014,1/5,0.71,460
+RF,bmi_category çıkınca,0.210 ± 0.025,-0.012,1/5,0.71,461
+XGBoost,hepsi,0.216 ± 0.028,(referans),,0.721,441
+XGBoost,pulse_pressure çıkınca,0.213 ± 0.027,-0.003,1/5,0.72,433
+XGBoost,mean_arterial_pressure çıkınca,0.212 ± 0.028,-0.004,1/5,0.719,441
+XGBoost,comorbidity_count çıkınca,0.213 ± 0.024,-0.003,2/5,0.719,452
+XGBoost,bp_stage çıkınca,0.215 ± 0.025,-0.001,3/5,0.72,433
+XGBoost,bmi_category çıkınca,0.214 ± 0.026,-0.001,3/5,0.72,434
