@@ -1,0 +1,3 @@
+,"RF − DT (test, nokta)","alt %2,5","üst %97,5",RF > DT olan resample oranı
+PR-AUC,0.0285,-0.0081,0.0845,0.9445
+ROC-AUC,0.0241,-0.0127,0.0618,0.896

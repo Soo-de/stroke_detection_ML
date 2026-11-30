@@ -1,0 +1,8 @@
+çıkarılan,kalan sütun,pr_auc_cv,pr_auc_std,roc_auc,eşik (%80 recall),recall (OOF),1000 kişide yanlış alarm,fark
+Hiçbiri (final model),28,0.1949,0.0263,0.7078,0.0652,0.8007,453,0.0
+AGE,27,0.1764,0.0229,0.6634,0.0541,0.8007,587,-0.0185
+Tansiyon kümesi,20,0.1757,0.0252,0.712,0.0652,0.8007,461,-0.0192
+Eşlik eden hastalık (count + 3 bileşeni),24,0.189,0.0253,0.6982,0.062,0.8007,510,-0.0059
+AGE + tansiyon kümesi,19,0.1486,0.0195,0.6545,0.0572,0.8007,546,-0.0464
+"SHAP ilk 5 (AGE, comorbidity_count, HEARTRTE, SYSBP, mean_arterial_pressure)",23,0.1775,0.0347,0.6511,0.0549,0.8007,568,-0.0174
+"Rastgele 5 (bmi_category_underweight, bp_stage_normal, bmi_category_obese, DIABP, PREVHYP)",23,0.1923,0.0313,0.7067,0.0653,0.8007,453,-0.0026

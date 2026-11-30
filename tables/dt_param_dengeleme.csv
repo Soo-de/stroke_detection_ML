@@ -1,0 +1,4 @@
+dengeleme,pr_auc (CV ± std),recall,precision,f1,fark (train - cv),seçilen
+yok,0.170 ± 0.010,0.0,0.0,0.0,0.038,◄
+smote,0.133 ± 0.011,0.516,0.146,0.227,0.034,
+class_weight (balanced),0.162 ± 0.018,0.65,0.138,0.228,0.047,

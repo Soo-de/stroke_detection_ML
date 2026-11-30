@@ -1,0 +1,3 @@
+kural,aday,pr_auc_cv,pr_auc_std,pr_auc_train,fark (train - cv),recall_cv,roc_auc_cv
+yeni: en yüksek CV PR-AUC,"dengeleme=class_weight (balanced), kernel=linear, C=0.1, gamma=-",0.206,0.0207,0.2023,-0.0037,0.6504,0.717
+eski: en iyinin 1 std'si içinde en küçük eğitim - CV farkı,"dengeleme=class_weight (balanced), kernel=rbf, C=0.1, gamma=0.001",0.1993,0.026,0.1955,-0.0038,0.5164,0.7055

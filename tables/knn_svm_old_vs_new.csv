@@ -1,0 +1,5 @@
+Model,Çalıştırma,CV PR-AUC,Test PR-AUC,Test ROC-AUC,Test recall,Yanlış alarm,Seçilen ayar
+KNN,eski,"0,188 ± 0,022","0,233","0,760","0,831",381,"dengeleme yok, k=301, uniform, p=2"
+KNN,yeni,"0,195 ± 0,026","0,225","0,766","0,818",374,"dengeleme yok, k=201, distance, p=2"
+SVM,eski,"0,199 ± 0,026","0,253","0,763","0,818",375,"class_weight, rbf, C=0,1, gamma=0,001"
+SVM,yeni,"0,206 ± 0,021","0,272","0,767","0,831",376,"class_weight, linear, C=0,1"
