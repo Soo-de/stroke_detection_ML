@@ -1,0 +1,5 @@
+metric,spearman_vs_pr_auc
+accuracy,-0.07
+recall,0.04
+f1,-0.18
+roc_auc,0.61

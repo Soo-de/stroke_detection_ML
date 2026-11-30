@@ -1,0 +1,4 @@
+k,features
+5,"AGE, SYSBP, DIABP, mean_arterial_pressure, PREVHYP"
+8,"AGE, SYSBP, DIABP, mean_arterial_pressure, comorbidity_count, bp_stage_normal, bp_stage_stage2, PREVHYP"
+12,"AGE, SYSBP, DIABP, BMI, CIGPDAY, pulse_pressure, mean_arterial_pressure, comorbidity_count, bp_stage_normal, bp_stage_stage2, BPMEDS, PREVHYP"

@@ -1,0 +1,16 @@
+model,seçenek,PR-AUC (CV ± std),fark,kat,ROC-AUC,yanlış alarm/1000
+LR,StandardScaler (ekip),0.199 ± 0.023,(referans),,0.717,442
+LR,ölçekleme yok,0.200 ± 0.024,+0.001,3/5,0.717,444
+LR,RobustScaler,0.199 ± 0.023,+0.000,4/5,0.717,443
+KNN,StandardScaler (ekip),0.175 ± 0.032,(referans),,0.695,476
+KNN,ölçekleme yok,0.171 ± 0.026,-0.004,2/5,0.674,481
+KNN,RobustScaler,0.171 ± 0.031,-0.004,2/5,0.677,616
+SVM,StandardScaler (ekip),0.148 ± 0.023,(referans),,0.605,637
+SVM,ölçekleme yok,0.131 ± 0.031,-0.018,2/5,0.56,712
+SVM,RobustScaler,0.142 ± 0.020,-0.007,2/5,0.599,662
+RF,StandardScaler (ekip),0.221 ± 0.033,(referans),,0.712,456
+RF,ölçekleme yok,0.221 ± 0.033,+0.000,3/5,0.712,456
+RF,RobustScaler,0.221 ± 0.033,-0.000,3/5,0.712,456
+XGBoost,StandardScaler (ekip),0.216 ± 0.028,(referans),,0.721,441
+XGBoost,ölçekleme yok,0.216 ± 0.028,+0.000,0/5,0.721,441
+XGBoost,RobustScaler,0.216 ± 0.028,+0.000,0/5,0.721,441

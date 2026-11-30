@@ -1,0 +1,18 @@
+özellik,test,medyan (inme var),medyan (inme yok),p,anlamlı (Bonferroni)
+AGE,Mann-Whitney U,57.0,48.0,2.39e-29,True
+SYSBP,Mann-Whitney U,141.0,128.0,8.44e-22,True
+DIABP,Mann-Whitney U,88.0,82.0,9.06e-17,True
+BMI,Mann-Whitney U,26.41,25.38,1.25e-04,True
+PREVHYP,Ki-kare,,,3.73e-22,True
+DIABETES,Ki-kare,,,8.04e-05,True
+BPMEDS,Ki-kare,,,3.10e-08,True
+PREVCHD,Ki-kare,,,1.19e-01,False
+SEX,Ki-kare,,,2.02e-01,False
+PREVMI,Ki-kare,,,2.05e-01,False
+PREVAP,Ki-kare,,,1.58e-01,False
+CURSMOKE,Ki-kare,,,1.00e+00,False
+TOTCHOL,Mann-Whitney U,238.0,234.0,3.97e-02,False
+CIGPDAY,Mann-Whitney U,0.0,0.0,9.63e-01,False
+GLUCOSE,Mann-Whitney U,78.0,78.0,2.50e-01,False
+HEARTRTE,Mann-Whitney U,75.0,75.0,2.71e-01,False
+educ,Ki-kare,,,1.15e-02,False

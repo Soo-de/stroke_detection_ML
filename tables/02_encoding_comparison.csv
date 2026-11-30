@@ -1,0 +1,16 @@
+model,seçenek,PR-AUC (CV ± std),fark,kat,ROC-AUC,yanlış alarm/1000
+LR,ekip kodlaması,0.199 ± 0.023,(referans),,0.717,442
+LR,SEX 1/2 (ham),0.199 ± 0.024,+0.001,4/5,0.717,442
+LR,educ one-hot,0.195 ± 0.029,-0.003,2/5,0.71,449
+KNN,ekip kodlaması,0.175 ± 0.032,(referans),,0.695,476
+KNN,SEX 1/2 (ham),0.175 ± 0.032,+0.000,0/5,0.695,476
+KNN,educ one-hot,0.178 ± 0.032,+0.003,3/5,0.694,587
+SVM,ekip kodlaması,0.148 ± 0.023,(referans),,0.605,637
+SVM,SEX 1/2 (ham),0.149 ± 0.023,+0.001,4/5,0.605,651
+SVM,educ one-hot,0.140 ± 0.023,-0.008,1/5,0.587,657
+RF,ekip kodlaması,0.221 ± 0.033,(referans),,0.712,456
+RF,SEX 1/2 (ham),0.221 ± 0.033,+0.000,0/5,0.712,456
+RF,educ one-hot,0.216 ± 0.030,-0.005,2/5,0.711,454
+XGBoost,ekip kodlaması,0.216 ± 0.028,(referans),,0.721,441
+XGBoost,SEX 1/2 (ham),0.216 ± 0.028,+0.000,0/5,0.721,441
+XGBoost,educ one-hot,0.216 ± 0.029,-0.000,2/5,0.721,434

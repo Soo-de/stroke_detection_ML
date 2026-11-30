@@ -1,0 +1,8 @@
+,accuracy,recall,f1,roc_auc,pr_auc
+RF ayarlı (referans),2,7,7,4,1
+RF ayarlı + class_weight,6,2,3,3,2
+"RF derin (depth=None), dengeleme yok",3,6,5,7,6
+RF derin (depth=None) + class_weight,4,4,4,6,7
+RF depth=6 + SMOTE,5,3,1,5,5
+LogReg,1,5,5,1,4
+LogReg + class_weight,7,1,2,2,3
