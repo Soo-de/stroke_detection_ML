@@ -1,0 +1,17 @@
+hasta,koşul,ağırlık
+caught,AGE > 57.00,0.0623
+caught,0.00 < PREVHYP <= 1.00,0.0229
+caught,PREVCHD <= 0.00,-0.0118
+caught,PREVMI <= 0.00,-0.0057
+caught,DIABETES <= 0.00,-0.0026
+caught,BPMEDS <= 0.00,-0.0023
+caught,CIGPDAY <= 0.00,-0.0023
+caught,75.00 < DIABP <= 82.00,-0.0019
+missed,42.00 < AGE <= 49.00,-0.0321
+missed,PREVHYP <= 0.00,-0.0232
+missed,PREVCHD <= 0.00,-0.012
+missed,CIGPDAY <= 0.00,-0.0035
+missed,BPMEDS <= 0.00,-0.003
+missed,DIABETES > 0.00,0.0028
+missed,PREVMI <= 0.00,-0.0026
+missed,75.00 < DIABP <= 82.00,-0.0023

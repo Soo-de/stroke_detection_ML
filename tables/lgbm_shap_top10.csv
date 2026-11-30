@@ -1,0 +1,11 @@
+feature,SHAP payı (%)
+AGE,51.5
+comorbidity_count,13.5
+DIABP,8.4
+mean_arterial_pressure,7.9
+SYSBP,7.1
+PREVHYP,4.1
+CIGPDAY,3.6
+HEARTRTE,2.3
+BMI,0.7
+pulse_pressure,0.3
