@@ -1,0 +1,9 @@
+model,kural,CV PR-AUC,eğitim − CV
+KNN,alternatif (basitlik / ezber),0.1884,0.0067
+KNN,kullanılan (en yüksek CV PR-AUC),0.1949,0.8051
+Logistic Regression,alternatif (basitlik / ezber),0.2085,-0.0055
+Logistic Regression,kullanılan (en yüksek CV PR-AUC),0.2085,-0.0055
+Naive Bayes,alternatif (basitlik / ezber),0.1691,0.0007
+Naive Bayes,kullanılan (en yüksek CV PR-AUC),0.1967,-0.0053
+SVM,alternatif (basitlik / ezber),0.1993,-0.0038
+SVM,kullanılan (en yüksek CV PR-AUC),0.206,-0.0037

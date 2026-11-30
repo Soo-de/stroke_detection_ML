@@ -1,0 +1,15 @@
+hasta,özellik,SHAP
+yakalanan #338,AGE,0.583
+yakalanan #338,comorbidity_count,0.146
+yakalanan #338,PREVHYP,0.048
+yakalanan #338,SYSBP,0.042
+yakalanan #338,mean_arterial_pressure,-0.038
+yakalanan #338,CIGPDAY,-0.022
+yakalanan #338,HEARTRTE,-0.02
+kaçırılan #143,AGE,-0.38
+kaçırılan #143,comorbidity_count,0.146
+kaçırılan #143,mean_arterial_pressure,-0.038
+kaçırılan #143,PREVHYP,-0.023
+kaçırılan #143,CIGPDAY,-0.022
+kaçırılan #143,DIABP,-0.018
+kaçırılan #143,BMI,0.008

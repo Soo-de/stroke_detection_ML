@@ -1,0 +1,17 @@
+hasta,koşul,ağırlık
+yakalanan #338,AGE > 57.00,0.062
+yakalanan #338,0.00 < PREVHYP <= 1.00,0.023
+yakalanan #338,PREVCHD <= 0.00,-0.012
+yakalanan #338,PREVMI <= 0.00,-0.006
+yakalanan #338,DIABETES <= 0.00,-0.003
+yakalanan #338,BPMEDS <= 0.00,-0.002
+yakalanan #338,CIGPDAY <= 0.00,-0.002
+yakalanan #338,75.00 < DIABP <= 82.00,-0.002
+kaçırılan #143,42.00 < AGE <= 49.00,-0.032
+kaçırılan #143,PREVHYP <= 0.00,-0.023
+kaçırılan #143,PREVCHD <= 0.00,-0.012
+kaçırılan #143,CIGPDAY <= 0.00,-0.003
+kaçırılan #143,BPMEDS <= 0.00,-0.003
+kaçırılan #143,DIABETES > 0.00,0.003
+kaçırılan #143,PREVMI <= 0.00,-0.003
+kaçırılan #143,75.00 < DIABP <= 82.00,-0.002
