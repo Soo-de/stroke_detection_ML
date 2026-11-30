@@ -1,0 +1,12 @@
+,cv_same_threshold,test
+recall,0.8007,0.8182
+precision,0.1288,0.1364
+f1,0.2219,0.2338
+specificity,0.4846,0.5037
+roc_auc,0.6977,0.7542
+pr_auc,0.1849,0.2346
+accuracy,0.5121,0.5312
+caught,,63.0
+missed,,14.0
+false_alarms,,399.0
+threshold,0.0633,0.0633

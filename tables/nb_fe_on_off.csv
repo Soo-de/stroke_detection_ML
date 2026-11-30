@@ -1,0 +1,3 @@
+,recall,precision,f1,specificity,roc_auc,pr_auc,accuracy
+FE açık,0.0,0.0,0.0,1.0,0.7,0.197,0.913
+FE kapalı,0.0,0.0,0.0,1.0,0.707,0.195,0.913

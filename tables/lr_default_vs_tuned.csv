@@ -1,0 +1,4 @@
+,"varsayılan (C=1, L2)",ayarlı (aramanın en iyisi),ayarlı ayar,kazanç
+class_weight,0.2,0.207,"penalty=l2, C=0.01",0.008
+none,0.199,0.208,"penalty=l1, C=0.01",0.01
+smote,0.185,0.208,"penalty=l2, C=0.001",0.022

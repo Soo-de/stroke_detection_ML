@@ -1,0 +1,4 @@
+balancing,recall,precision,f1,specificity,roc_auc,pr_auc,accuracy
+none,0.007,0.2,0.013,0.999,0.717,0.199,0.913
+class_weight,0.627,0.153,0.246,0.669,0.715,0.2,0.666
+smote,0.542,0.147,0.231,0.701,0.684,0.185,0.688

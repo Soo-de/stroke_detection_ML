@@ -1,0 +1,5 @@
+,SYSBP,DIABP,pulse_pressure,mean_arterial_pressure
+SYSBP,1.0,0.78,0.87,0.94
+DIABP,0.78,1.0,0.37,0.95
+pulse_pressure,0.87,0.37,1.0,0.65
+mean_arterial_pressure,0.94,0.95,0.65,1.0
