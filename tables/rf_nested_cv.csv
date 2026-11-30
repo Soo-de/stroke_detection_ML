@@ -1,0 +1,6 @@
+dış kat,dengeleme,max_depth,min_samples_leaf,max_features,iç CV PR-AUC,dış kat PR-AUC
+1,class_weight (balanced),6,20,sqrt,0.2214,0.1739
+2,yok,2,40,sqrt,0.219,0.2115
+3,yok,6,40,sqrt,0.2476,0.137
+4,yok,2,40,sqrt,0.1973,0.3175
+5,yok,2,40,sqrt,0.211,0.2098

@@ -3,8 +3,8 @@
 Bu dosya ekip içi kayıt. Eğitilmiş modeller (`models/*.joblib`) repoya konmaz; final çalıştırmada tüm modeller tek bilgisayarda, aynı ortamda yeniden eğitilir. Burada o çalıştırmada kullanılacak en iyi parametreler, denenen bütün değerler ve bu bilgisayarda alınan sonuçlar var. Final çalıştırmanın sonuçları bunlarla karşılaştırılabilir.
 
 - Notebook'lar: `notebooks/07_model_dt.ipynb`, `notebooks/07_model_rf.ipynb`
-- Kayıt tarihi: 2026-11-24, branch `dt-rf-tuning-evidence` (main `9cdf282` üstünde); tek hasta açıklaması ve özellik çıkarma bölümü branch `dt-rf-explainability` ile eklendi
-- Denenen her adayın tam sonucu: `figures/dt_grid_results.csv` (432 aday), `figures/rf_grid_results.csv` (392 aday)
+- Kayıt: final çalıştırma (Python 3.13, `requirements.txt` sürümleri), tüm sayılar tek makinede, aynı çalıştırmada üretildi; tüm tablolar `tables/`, şekiller `figures/` altında
+- Denenen her adayın tam sonucu: `tables/dt_grid_results.csv` (432 aday), `tables/rf_grid_results.csv` (588 aday: 392 temel + 196 `max_features=0.1` genişletmesi)
 
 ## Ortak ayarlar
 
@@ -12,7 +12,8 @@ Bu dosya ekip içi kayıt. Eğitilmiş modeller (`models/*.joblib`) repoya konma
 |---|---|
 | Veri | `data/train.csv` / `data/test.csv` (01'in çıktısı, %80/%20 katmanlı, `RANDOM_STATE=42`) |
 | CV | 5 katlı stratified, `shared_cv()` |
-| Seçim metriği | CV PR-AUC (fold ortalaması) |
+| Seçim kuralı (8 modelde aynı) | CV PR-AUC ortalaması en yüksek aday seçilir; dengeleme seçenekleri aramanın parçasıdır. Ezberleme seçim ölçütü değildir, ayrıca raporlanır |
+| Kenar kontrolü | İlk ızgarada en iyi değer kenardaysa o parametre bir adım genişletilir; DT'de derinlik ve yaprak, RF'de derinlik ve yaprak iç noktada kaldı, RF'de `max_features` alt uçtaydı ve 0,1 eklendi (`sqrt` yine en iyi) |
 | Std | 5 katın standart sapması, ddof=1 (`cv_evaluate` ile aynı) |
 | Eşik | CV OOF skorlarından, %80 recall'u en az yanlış alarmla sağlayan eşik (bölüm 6) |
 | Rastgele tahmin seviyesi | PR-AUC ≈ 0,087 (eğitimdeki inme oranı) |
@@ -270,3 +271,17 @@ Not: RF gridinde `balanced_subsample` ve `max_features=0.5` süre için dışar�
 2. `07_model_dt` ve `07_model_rf` baştan sona çalışır; seçilen parametreler yukarıdakilerle aynı mı bakılır.
 3. CV ve test sayıları yukarıdakilerle karşılaştırılır; küçük farklar (sürüm, işlemci) beklenir, seçim değişirse not edilir.
 4. Sonra `09_model_comparison` çalışır.
+
+## Önceki çalıştırmalarla karşılaştırma
+
+Eski değerler ekibin önceki çalıştırmalarından, yeniler bu final çalıştırmadandır (Python 3.13 ve `requirements.txt` sürümleri). Aynı tablo `tables/dt_rf_old_vs_new.csv` dosyasındadır.
+
+| Model | Çalıştırma | CV PR-AUC | Test PR-AUC | Test ROC-AUC | Test recall | Yanlış alarm | Seçilen ayar |
+|---|---|---|---|---|---|---|---|
+| Decision Tree | eski | 0,170 ± 0,010 | 0,208 | 0,742 | 0,909 | 447 | dengeleme yok, derinlik 4, yaprak 80, gini |
+| Decision Tree | yeni | 0,170 ± 0,010 | 0,208 | 0,742 | 0,909 | 447 | dengeleme yok, derinlik 4, yaprak 80, gini |
+| Random Forest | eski | 0,221 ± 0,033 | 0,237 | 0,766 | 0,870 | 376 | dengeleme yok, derinlik 3, yaprak 40, sqrt |
+| Random Forest | yeni | 0,221 ± 0,033 | 0,237 | 0,766 | 0,870 | 376 | dengeleme yok, derinlik 3, yaprak 40, sqrt |
+
+- **Decision Tree:** Aynı seçim ve aynı sayılar: seçim kuralı değişimi sonucu değiştirmedi (en yüksek skorlu aday zaten seçilen adaydı) ve ortam sürümleri fark yaratmadı. Derinlik ve yaprak ızgarada iç noktada kaldığı için genişletilmedi.
+- **Random Forest:** Aynı seçim ve aynı sayılar. max_features alt uçta (sqrt) olduğu için 0,1 eklendi (0,209, daha düşük); derinlik ve yaprak iç noktada kaldı. Genişletme seçimi değiştirmedi.

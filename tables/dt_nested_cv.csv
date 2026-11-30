@@ -1,0 +1,6 @@
+dış kat,dengeleme,max_depth,min_samples_leaf,criterion,iç CV PR-AUC,dış kat PR-AUC
+1,yok,5,80,gini,0.178,0.1429
+2,yok,6,40,entropy,0.1661,0.1417
+3,yok,6,80,entropy,0.2018,0.1322
+4,class_weight (balanced),3,40,entropy,0.149,0.1847
+5,class_weight (balanced),6,120,entropy,0.1704,0.164
