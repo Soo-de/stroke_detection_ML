@@ -83,12 +83,12 @@ Feature engineering açık / kapalı: XGBoost 0.221 / 0.211, LightGBM 0.225 / 0.
 
 ## Notebook içi karşılaştırmalar (eşleştirilmiş bootstrap, 2000 örneklem)
 
-Modeller arası resmi karşılaştırma 09'da yapılır; burada yalnızca notebook'lardaki iki satır var. Random Forest main'deki final ayarıyla, XGBoost (LightGBM notebook'unda) main'deki önceki final ayarıyla (100 ağaç, lr 0.03, derinlik 1, `min_child_weight=1`) yeniden eğitilir.
+Modeller arası resmi karşılaştırma 09'da yapılır; burada yalnızca notebook'lardaki iki satır var. Random Forest main'deki final ayarıyla, XGBoost (LightGBM notebook'unda) yeniden eğitilmez: final model `models/xgb.json`'dan, CV sayıları ve eşik tablolardan okunur (50 ağaç, lr 0.1, derinlik 1, `min_child_weight=5`).
 
 | Fark | PR-AUC | ROC-AUC |
 |---|---|---|
 | XGBoost - Random Forest | +0.024 (-0.012 / +0.063) | -0.001 (-0.026 / +0.022) |
-| LightGBM - XGBoost | +0.009 (-0.003 / +0.026) | +0.003 (-0.001 / +0.006) |
+| LightGBM - XGBoost | -0.012 (-0.043 / +0.012) | +0.003 (-0.005 / +0.012) |
 
 Aralıkların hepsi sıfırı içeriyor; üstünlük gösterilemedi.
 
@@ -109,12 +109,12 @@ XGBoost 0.215 ± 0.056, LightGBM 0.216 ± 0.062. Küçük grid, ilk aramanın op
 
 ## Önceki çalıştırmalarla karşılaştırma
 
-Eski değerler `RESULTS_boosting.md`'nin önceki halinden (takım çalıştırması). Aynı tablo `tables/boosting_old_vs_new.csv`.
+Eski değerler `RESULTS_boosting.md`'nin önceki halinden (takım çalıştırması). Aynı tablo `tables/old_vs_new.csv`.
 
 | Model | Sürüm | CV PR-AUC | Test PR-AUC | Test ROC-AUC | Test recall | Yanlış alarm | Eşik | Seçilen parametreler ve dengeleme |
 |---|---|---|---|---|---|---|---|---|
 | XGBoost | eski | 0,221 ± 0,030 | 0,247 | 0,769 | 0,818 | 377 | 0,071 | yok; 100 ağaç, lr 0.03, max_depth 1, min_child_weight 1 |
-| XGBoost | yeni | 0,221 ± 0,027 | 0,260 | 0,766 | 0,818 | 364 | 0,068 | yok; 50 ağaç, lr 0.1, max_depth 1, min_child_weight 5 |
+| XGBoost | yeni | 0,221 ± 0,027 | 0,260 | 0,765 | 0,818 | 364 | 0,068 | yok; 50 ağaç, lr 0.1, max_depth 1, min_child_weight 5 |
 | LightGBM | eski | 0,223 ± 0,030 | 0,254 | 0,770 | 0,818 | 374 | 0,072 | yok; 400 ağaç, lr 0.005, num_leaves 2, min_child_samples 50 |
 | LightGBM | yeni | 0,225 ± 0,030 | 0,248 | 0,768 | 0,818 | 374 | 0,071 | yok; 1600 ağaç, lr 0.002, num_leaves 2, min_child_samples 50 |
 

@@ -1,5 +1,0 @@
-Model,Çalıştırma,CV PR-AUC,Test PR-AUC,Test ROC-AUC,Test recall,Yanlış alarm,Seçilen ayar
-Decision Tree,eski,"0,170 ± 0,010","0,208","0,742","0,909",447,"dengeleme yok, derinlik 4, yaprak 80, gini"
-Decision Tree,yeni,"0,170 ± 0,010","0,208","0,742","0,909",447,"dengeleme yok, derinlik 4, yaprak 80, gini"
-Random Forest,eski,"0,221 ± 0,033","0,237","0,766","0,870",376,"dengeleme yok, derinlik 3, yaprak 40, sqrt"
-Random Forest,yeni,"0,221 ± 0,033","0,237","0,766","0,870",376,"dengeleme yok, derinlik 3, yaprak 40, sqrt"

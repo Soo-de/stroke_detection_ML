@@ -1,5 +1,0 @@
-model,run,balancing_params,cv_pr_auc,test_pr_auc,test_roc_auc,test_recall,test_false_alarms,threshold
-LR,old,"SMOTE, l2, C=0.001","0.208 ± 0.022",0.250,0.765,"61/77 (0.792)",361,
-LR,new,"none, l1, C=0.01","0.208 ± 0.029",0.232,0.750,"54/77 (0.701)",287,0.119
-NB,old,"SMOTE, var_smoothing=1","0.193 ± 0.024",0.224,0.757,"63/77 (0.818)",377,
-NB,new,"none, var_smoothing=10","0.197 ± 0.028",0.235,0.754,"63/77 (0.818)",399,0.063

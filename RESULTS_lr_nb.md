@@ -70,7 +70,7 @@ NB'de 26 adayın hepsi 1 std sınırının (0.1689) içinde olduğu için eski k
 | NB | önceki | SMOTE, var_smoothing = 1 | 0.193 ± 0.024 | 0.224 | 0.757 | 63/77 (0.818) | 377 |
 | NB | yeni | yok, var_smoothing = 10 | 0.197 ± 0.028 | 0.235 | 0.754 | 63/77 (0.818) | 399 |
 
-(Aynı tablo: `tables/lr_nb_old_vs_new.csv`.)
+(Aynı tablo: `tables/old_vs_new.csv`.)
 
 - **LR:** CV PR-AUC aynı (0.208). Önceki çalıştırmada SMOTE + C = 0.001 eşitlik kuralıyla seçilmişti; yeni kural, üç dengeleme yöntemi 0.001 farkla eşit olduğu için en yüksek skoru veren "dengeleme yok, l1, C = 0.01" adayını seçiyor. Test PR-AUC 0.250'den 0.232'ye ve ROC-AUC 0.765'ten 0.750'ye düştü: seçim kuralı ve kütüphane sürümleri (scikit-learn 1.5.1 → 1.9.1, numpy, pandas) birlikte; 77 inmelik testte bu fark gürültü düzeyinde. Recall düşüşünün nedeni yukarıda.
 - **NB:** Seçim SMOTE + var_smoothing = 1'den dengeleme yok + var_smoothing = 10'a geçti (iki aday arası fark 0.001-0.004, gürültü). CV PR-AUC 0.193'ten 0.197'ye, test PR-AUC 0.224'ten 0.235'e çıktı; recall aynı (0.818), yanlış alarm 377'den 399'a arttı. Grid aynı, fark seçim kuralı ve ortam sürümlerinden gelir.

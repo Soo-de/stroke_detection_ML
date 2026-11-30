@@ -39,7 +39,7 @@ takip başlatır. Bu yüzden iki hata aynı ağırlıkta değil.
   azaltmak için başarıyı recall ile ölçüyor, karar eşiğini önceden belirlenen bir recall hedefine göre
   seçiyoruz.
 - **Yanlış alarm** (risksiz biri "riskli" çıkar) bir ek kontrol demek. Bedeli var ama kaçırmaktan
-  küçük; yine de izlemiyoruz, her eşikte kaç yanlış alarmın karşılığında kaç vaka yakalandığını tablo
+  küçük; yine de izliyoruz, her eşikte kaç yanlış alarmın karşılığında kaç vaka yakalandığını tablo
   olarak veriyoruz.
 - **Açıklanabilirlik:** hekim modelin kararını gerekçesiyle görmek ister. Her modelde SHAP ve LIME
   ile hangi değerlerin riski artırdığı gösterilir; bu, hem hekimin güvenini hem de modelin makul
@@ -80,8 +80,10 @@ notebooks/   01, 01b, 02, 03, 04, 05–08 (model başına bir notebook), 09
 src/         ortak kod: config.py, preprocessing.py, metrics.py, explain.py
 data/        train.csv ve test.csv burada oluşur (repoda yok)
 figures/     notebook grafikleri ve arama sonuçları (grid_results.csv)
-models/      eğitilmiş en iyi parametreli modeller (.joblib)
+models/      eğitilmiş en iyi parametreli modeller (.joblib; XGBoost için her sistemde açılan xgb.json)
+tables/      notebook tabloları (CSV) ve final eşikler (thresholds.csv)
 RESULTS_*.md model gruplarının ölçüm kayıtları
+REPORT_INDEX.md raporun her bölümü için grafik, tablo ve sayı
 results.csv  cv_evaluate çıktıları (repoda yok, çalıştırınca oluşur)
 ```
 
@@ -107,4 +109,33 @@ results.csv  cv_evaluate çıktıları (repoda yok, çalıştırınca oluşur)
 
 ## Sonuçlar ve seçilen model
 
-<!-- final results filled after the final run -->
+**Seçilen model: LightGBM** (1600 ağaç, `learning_rate=0.002`, `num_leaves=2`, dengeleme yok). Seçim yalnız
+eğitim verisindeki 5 katlı CV ile yapıldı: hem en yüksek CV PR-AUC, hem %80 recall'da en az yanlış alarm (OOF).
+Test seti seçimde kullanılmadı. Rastgele bir modelin PR-AUC'si yaklaşık 0,087'dir.
+
+| Model | CV PR-AUC | İç içe CV | Yanlış alarm / 1000 (OOF) | Test: yakalanan | Test: yanlış alarm | Test PR-AUC | Test ROC-AUC |
+|---|---|---|---|---|---|---|---|
+| **LightGBM** | 0,225 ± 0,030 | 0,216 | 426 | 63 / 77 | 374 / 804 | 0,248 | 0,768 |
+| Random Forest | 0,221 ± 0,033 | 0,210 | 456 | 67 / 77 | 376 / 804 | 0,237 | 0,766 |
+| XGBoost | 0,221 ± 0,027 | 0,215 | 427 | 63 / 77 | 364 / 804 | 0,260 | 0,765 |
+| Logistic Regression | 0,208 ± 0,029 | 0,210 | 441 | 54 / 77 | 287 / 804 | 0,232 | 0,750 |
+| SVM | 0,206 ± 0,021 | 0,200 | 438 | 64 / 77 | 376 / 804 | 0,272 | 0,767 |
+| Naive Bayes | 0,197 ± 0,028 | 0,206 | 471 | 63 / 77 | 399 / 804 | 0,235 | 0,754 |
+| KNN | 0,195 ± 0,026 | 0,198 | 453 | 63 / 77 | 374 / 804 | 0,225 | 0,766 |
+| Decision Tree | 0,170 ± 0,010 | 0,153 | 479 | 70 / 77 | 447 / 804 | 0,208 | 0,742 |
+
+Test seti: 881 kişi (77 inme, 804 sağlıklı). Her modelin eşiği eğitim verisinde %80 recall'a göre seçildi.
+
+- **LightGBM testte** 77 inmenin 63'ünü yakaladı (recall 0,818; %95 aralık 0,727-0,896), 374 yanlış alarm verdi
+  (347-402), PR-AUC 0,248 (0,195-0,340). İşaretlenen yaklaşık her 7 kişiden 1'i inme geçirdi.
+- **Üstünlük iddia edilmiyor.** 7 model, en yüksek CV PR-AUC'nin bir standart sapması içinde. Eşleştirilmiş
+  bootstrap'ta test PR-AUC farkı yalnız Decision Tree'ye karşı sıfırı dışlıyor. LightGBM, konan kurala göre
+  **seçilen** modeldir.
+- **Ezber:** LightGBM'de eğitim − CV farkı 0,015, iç içe CV 0,216 ± 0,062; belirgin ezber yok.
+- **Model neye bakıyor (SHAP payı):** yaş %51, eşlik eden hastalık sayısı %14, diyastolik tansiyon %8, ortalama
+  arter basıncı %8, sistolik tansiyon %7.
+- **Sınırlar:** tek kohort, 383 inme. Modellerin önceki sürümleri de aynı test setinde ölçüldü, bu yüzden test "hiç
+  görülmemiş" sayılmaz. Skor kalibre edilmiş olasılık değildir; çıktı tanı değil, ileri kontrol önerisidir. Genç ve
+  tek risk faktörlü vakalar kaçabiliyor.
+
+Ayrıntı: `notebooks/09_model_comparison.ipynb`. Raporda neyin nerede olduğu: `REPORT_INDEX.md`.

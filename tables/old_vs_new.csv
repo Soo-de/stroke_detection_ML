@@ -1,0 +1,17 @@
+model,çalıştırma,CV PR-AUC (± std),test PR-AUC,test ROC-AUC,yakalanan (77),test recall,yanlış alarm (804),seçilen ayar,farkın nedeni
+Logistic Regression,eski,"0,208 ± 0,022",0.25,0.765,61,0.792,361,"SMOTE, l2, C=0.001",
+Logistic Regression,yeni,"0,208 ± 0,029",0.232,0.75,54,0.701,287,"dengeleme yok, l1, C=0.01",Seçim kuralı (en yüksek CV PR-AUC) ve kütüphane sürümleri; CV aynı. Test düşüşü 77 vakada gürültü düzeyinde
+Naive Bayes,eski,"0,193 ± 0,024",0.224,0.757,63,0.818,377,"SMOTE, var_smoothing=1",
+Naive Bayes,yeni,"0,197 ± 0,028",0.235,0.754,63,0.818,399,"dengeleme yok, var_smoothing=10","Seçim kuralı ve kütüphane sürümleri; iki aday arası CV farkı 0,001-0,004 (gürültü)"
+KNN,eski,"0,188 ± 0,022",0.233,0.76,64,0.831,381,"dengeleme yok, k=301, uniform, p=2",
+KNN,yeni,"0,195 ± 0,026",0.225,0.766,63,0.818,374,"dengeleme yok, k=201, distance, p=2",Seçim kuralı değişti: eğitim-CV farkı en küçük aday yerine en yüksek CV PR-AUC
+SVM,eski,"0,199 ± 0,026",0.253,0.763,63,0.818,375,"class_weight, rbf, C=0,1, gamma=0,001",
+SVM,yeni,"0,206 ± 0,021",0.272,0.767,64,0.831,376,"class_weight, linear, C=0,1",Seçim kuralı değişti: rbf yerine en yüksek CV PR-AUC'li linear
+Decision Tree,eski,"0,170 ± 0,010",0.208,0.742,70,0.909,447,"dengeleme yok, derinlik 4, yaprak 80, gini",
+Decision Tree,yeni,"0,170 ± 0,010",0.208,0.742,70,0.909,447,"dengeleme yok, derinlik 4, yaprak 80, gini","Değişmedi (aynı seçim, aynı sayılar)"
+Random Forest,eski,"0,221 ± 0,033",0.237,0.766,67,0.87,376,"dengeleme yok, derinlik 3, yaprak 40, sqrt",
+Random Forest,yeni,"0,221 ± 0,033",0.237,0.766,67,0.87,376,"dengeleme yok, derinlik 3, yaprak 40, sqrt","Değişmedi (aynı seçim, aynı sayılar); gride max_features=0,1 eklendi, seçilmedi"
+XGBoost,eski,"0,221 ± 0,030",0.247,0.769,63,0.818,377,"dengeleme yok; 100 ağaç, lr 0.03, max_depth 1, min_child_weight 1",
+XGBoost,yeni,"0,221 ± 0,027",0.26,0.765,63,0.818,364,"dengeleme yok; 50 ağaç, lr 0.1, max_depth 1, min_child_weight 5",Ortam sürümleri (Python 3.14 -> 3.13) ve genişleyen grid; CV farkı std'nin çok altında
+LightGBM,eski,"0,223 ± 0,030",0.254,0.77,63,0.818,374,"dengeleme yok; 400 ağaç, lr 0.005, num_leaves 2, min_child_samples 50",
+LightGBM,yeni,"0,225 ± 0,030",0.248,0.768,63,0.818,374,"dengeleme yok; 1600 ağaç, lr 0.002, num_leaves 2, min_child_samples 50","Genişleyen grid (hız 0,002, 1600 ağaç); CV farkı 0,001, aynı plato"
