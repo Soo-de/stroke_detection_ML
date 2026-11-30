@@ -1,0 +1,4 @@
+parametre,ilk ızgara,ilk ızgarada en iyi,ilk ızgarada konum,genişletildi,son ızgara,son tabloda en iyi,son konum
+linear.C,"0.01, 0.1, 1.0",0.1,iç noktada,hayır,"0.01, 0.1, 1.0",0.1,iç noktada
+rbf.C,"0.1, 1.0, 10.0",10.0,kenarda (üst uç),evet,"0.1, 1.0, 10.0, 100.0",10.0,iç noktada
+rbf.gamma,"0.001, 0.01, scale",0.001,kenarda (alt uç),evet,"0.0001, 0.001, 0.01, scale",0.001,iç noktada

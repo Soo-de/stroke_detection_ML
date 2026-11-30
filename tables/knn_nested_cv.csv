@@ -1,0 +1,6 @@
+dış kat,dengeleme,n_neighbors,p,weights,iç CV PR-AUC,dış kat PR-AUC
+1,yok,301,1,uniform,0.2186,0.1575
+2,yok,301,1,uniform,0.1895,0.176
+3,yok,301,1,uniform,0.2294,0.1369
+4,yok,201,1,uniform,0.176,0.2925
+5,yok,301,2,uniform,0.2018,0.2269

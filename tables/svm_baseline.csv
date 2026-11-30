@@ -1,0 +1,5 @@
+model,pr_auc_cv,pr_auc_std,recall,precision,f1,roc_auc,pr_auc_train,fark (train - cv)
+Dummy (inme oranı),0.0869,0.0006,0.0,0.0,0.0,0.5,0.0869,0.0
+"Varsayılan SVM (rbf, C=1), dengeleme yok",0.1485,0.0227,0.0,0.0,0.0,0.6053,0.8416,0.6931
+"Varsayılan SVM (rbf, C=1) + SMOTE",0.1527,0.0323,0.3725,0.1514,0.215,0.6419,0.4215,0.2688
+"Varsayılan SVM (rbf, C=1) + class_weight",0.1649,0.035,0.5034,0.1508,0.2317,0.6701,0.427,0.262

@@ -1,0 +1,4 @@
+model,pr_auc_cv,pr_auc_std,recall,precision,f1,roc_auc,pr_auc_train,fark (train - cv)
+Türetilmiş özellikler açık (ortak pipeline),0.1949,0.0263,0.0,0.0,0.0,0.7078,1.0,0.8051
+Türetilmiş özellikler kapalı (17 ham özellik),0.1921,0.0342,0.0,0.0,0.0,0.711,1.0,0.8079
+PCA (%95 varyans: 28 sütun -> 12 bileşen),0.1907,0.025,0.0,0.0,0.0,0.7079,1.0,0.8093
