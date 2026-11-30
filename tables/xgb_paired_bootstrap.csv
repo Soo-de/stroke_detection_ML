@@ -1,0 +1,3 @@
+,"XGBoost − Random Forest (test, nokta)","alt %2,5","üst %97,5",XGBoost > Random Forest olan örneklem oranı
+PR-AUC,0.024,-0.012,0.063,0.903
+ROC-AUC,-0.001,-0.026,0.022,0.454

@@ -1,0 +1,4 @@
+model,pr_auc (CV ± std),recall,precision,f1,roc_auc,accuracy,pr_auc_train,fark (train - cv)
+"Varsayılan, dengeleme yok",0.150 ± 0.024,0.036,0.192,0.06,0.638,0.901,1.0,0.85
+Varsayılan + SMOTE,0.135 ± 0.016,0.069,0.143,0.092,0.632,0.884,1.0,0.865
+"Seçilen (yok, 50 ağaç, lr 0.1, max_depth 1, min_child_weight 5.0)",0.221 ± 0.027,0.0,0.0,0.0,0.721,0.913,0.243,0.022

@@ -1,0 +1,6 @@
+,SHAP payı (%)
+Yaş (AGE),43.0
+"Tansiyon (SYSBP, DIABP, nabız basıncı, ort. arter basıncı, evre)",26.7
+"Eşlik eden hastalık (sayı + DIABETES, PREVHYP, PREVCHD)",12.3
+"Sigara (CURSMOKE, CIGPDAY)",8.3
+"Diğer (BMI, nabız, glikoz, kolesterol, cinsiyet, eğitim, ...)",9.8

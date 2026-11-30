@@ -1,0 +1,5 @@
+parametre,grid,seçilen,konum,genişletmeden önceki gridde seçilen
+n_estimators,"25, 50, 100, 200, 400",50,iç nokta,50
+learning_rate,"0.01, 0.03, 0.1, 0.3",0.1,iç nokta,0.1
+max_depth,"1, 2, 3, 4, 6",1,kenar,1
+min_child_weight,"0.25, 0.5, 1.0, 5.0, 20.0",5.0,iç nokta,5.0
