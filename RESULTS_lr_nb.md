@@ -3,8 +3,8 @@
 Bu dosya ekip içi kayıt. Eğitilmiş modeller (`models/*.joblib`) repoya konmaz; final çalıştırmada tüm modeller tek bilgisayarda, aynı ortamda yeniden eğitilir. Burada o çalıştırmada kullanılacak en iyi parametreler, denenen bütün değerler ve bu bilgisayarda alınan sonuçlar var. Final çalıştırmanın sonuçları bunlarla karşılaştırılabilir.
 
 - Notebook'lar: `notebooks/05_model_lr.ipynb`, `notebooks/05_model_nb.ipynb`
-- Kayıt tarihi: 2026-11-30, branch `lr-nb-explainability` (main `7a56337` üstünde). Bu branch'te iki notebook'a eklenenler: "dengeleme yok" seçeneğinin LR aramasına katılması, dengeleme için eşitlik kuralı, NB'de `var_smoothing` için eşitlik kuralı, varsayılan ve ayarlı model tablosu, grafiklerin yorumu, tek hasta açıklaması (yakalanan, kaçırılan, yanlış alarm) ve özellik çıkarma.
-- Ortam: scikit-learn 1.5.1, imbalanced-learn 0.12.3, shap 0.46.0, numpy 1.26.4, pandas 2.2.2.
+- Kayıt tarihi: 2026-11-30, branch `model-selection-consistency` (main `f7bac7c` üstünde). Bu branch'te iki notebook'ta değişenler: seçim kuralı tek bir kurala bağlandı (aşağıda), iki notebook'a iç içe (nested) CV eklendi, notebook başlıklarındaki kişi etiketleri kaldırıldı. Seçim kuralı değiştiği için iki modelin final ayarı da değişti; bu dosyadaki bütün sayılar yeni çalıştırmadan.
+- Ortam: scikit-learn 1.9.1, imbalanced-learn 0.14.2, shap 0.54.1, numpy 2.5.4, pandas 3.1.1.
 
 ## Ortak ayarlar
 
@@ -17,28 +17,31 @@ Bu dosya ekip içi kayıt. Eğitilmiş modeller (`models/*.joblib`) repoya konma
 | Eşik | CV OOF skorlarından, %80 recall'u en az yanlış alarmla sağlayan eşik |
 | Rastgele tahmin seviyesi | PR-AUC ≈ 0,087 (eğitimdeki inme oranı) |
 
-## Seçim kuralları (iki notebook'ta aynı)
+## Seçim kuralı (iki notebook'ta aynı)
 
-1. **Dengeleme:** En yüksek CV PR-AUC'yi veren yöntem seçilir. En iyi yöntem ile SMOTE arasındaki fark `TIE_TOLERANCE = 0.005`'ten küçükse iki yöntem pratikte eşit sayılır ve **SMOTE** seçilir.
-   - Gerekçe: Ödev yönergesi "veri dengesiz ise SMOTE gibi veri dengeleme tekniklerini kullanarak dengeli bir veri seti oluşturun" diyor. Skorlar eşitken skor seçim yapamaz; yönergenin istediği yöntem tercih edilir.
-   - 0,005, katlar arası std'nin (bu iki modelde 0,022-0,029) dörtte biri ile beşte biri arasında. Sınır bilerek dar: DT'de (SMOTE 0,133, en iyi 0,170) ve RF'de (0,195, 0,221) SMOTE'u seçtirmez.
-2. **NB'de `var_smoothing`:** Seçilen dengelemede en iyi skordan 0,005 içindeki değerler eşit sayılır, **en küçüğü** seçilir.
-   - Gerekçe: Belli bir noktadan sonra `var_smoothing`'i büyütmek sıralamayı (PR-AUC'yi) değiştirmez, yalnız bütün olasılıkları birbirine yaklaştırır. SMOTE ile 1000'de kişilerin %90'ının skoru 0,499-0,501'e sıkışıyor (eşik ve SHAP/LIME anlamsızlaşıyor); 1'de 0,08-0,93.
+Adaylar CV PR-AUC'ye göre sıralanır; en iyiye bir standart sapma kadar yakın adaylar arasından en basit / en az ezberleyen seçilir. Dengelemede eşitlikte en basit seçenek (dengeleme yok) seçilir.
+
+"Bir standart sapma", en yüksek skorlu adayın 5 katlık PR-AUC std'sidir (ddof=1). "En basit" her modelde şöyle tanımlanır:
+
+- **LR:** önce dengeleme (yok < `class_weight` < SMOTE), sonra en küçük `C` (en güçlü düzenlileştirme). Aynı `C`'de skoru yüksek olan ceza seçilir.
+- **NB:** önce dengeleme (yok < SMOTE), sonra en küçük `var_smoothing`. `var_smoothing` parametre sayısını ya da kapasiteyi değiştirmez, yalnızca varyansa sabit ekler; bu yüzden basitlik, modele en az müdahale edilen (varsayılan) değerdir. Büyük değerler dengeleme yokken 0,5 eşiğinde recall'u 0'a indirir ve skorları sıkıştırır.
+
+Kural arama ve iç içe CV'nin iç aramasında aynı koddur (`select_simplest`, `GridSearchCV(refit=...)`).
 
 ## Final çalıştırmada kullanılacak parametreler
 
 ```python
 # Logistic Regression
-LogisticRegression(solver="liblinear", penalty="l2", C=0.001,
+LogisticRegression(solver="liblinear", penalty="l1", C=0.01,
                    max_iter=3000, random_state=RANDOM_STATE)
-build_pipeline(model, balancing="smote")
+build_pipeline(model, balancing="none")
 
 # Naive Bayes
-GaussianNB(var_smoothing=1.0)
-build_pipeline(model, balancing="smote")
+GaussianNB(var_smoothing=1e-9)   # sklearn varsayılanı
+build_pipeline(model, balancing="none")
 ```
 
-Notebook'lar aramayı ve seçim kurallarını kendisi uygular; final çalıştırmada notebook olduğu gibi çalıştırılırsa aynı parametreler çıkmalı. Çıkmazsa bu dosyadaki değerlerle karşılaştırılır.
+Notebook'lar aramayı ve seçim kuralını kendisi uygular; final çalıştırmada notebook olduğu gibi çalıştırılırsa aynı parametreler çıkmalı. Çıkmazsa bu dosyadaki değerlerle karşılaştırılır.
 
 ## Logistic Regression
 
@@ -51,72 +54,87 @@ Notebook'lar aramayı ve seçim kurallarını kendisi uygular; final çalıştı
 | C | 0.001, 0.01, 0.1, 1, 10 |
 | solver | liblinear (sabit; l1 ve l2'yi destekler) |
 
-3 × 2 × 5 = 30 aday. Süre bu bilgisayarda ~13 sn (notebook tamamı ~25 sn).
+3 × 2 × 5 = 30 aday. Süre bu bilgisayarda ~5 sn (iç içe CV ~22 sn, notebook tamamı ~35 sn).
 
-### Baseline ve ayarlı model (CV PR-AUC, ortalama ± std)
+### Seçim
+
+En yüksek skor 0,2085 ± 0,029 (yok, l1, C=0,01); sınır 0,1795. 30 adayın 26'sı içeride (yok 8, class_weight 9, SMOTE 9). Dengeleme yok kolunda aday olduğu için dengeleme yapılmaz; bu kolda sınır içindeki en küçük C = 0,01 ve o C'de skoru yüksek olan ceza L1 (0,2085; L2 0,191). Seçilen aday aynı zamanda en yüksek skorlu adaydır. Sınırın dışında 4 aday: L1 + C=0,001 (üç dengelemede de 0,087, bütün katsayılar sıfır) ve yok + L2 + C=0,001 (0,173).
+
+### Baseline ve ayarlı model (CV PR-AUC)
 
 | Model | PR-AUC |
 |---|---|
-| Varsayılan (lbfgs, l2, C=1), dengeleme yok | 0,199 ± 0,023 |
-| Varsayılan + class_weight | 0,200 ± 0,021 |
-| Varsayılan + SMOTE | 0,185 ± 0,035 |
-| **Ayarlı (SMOTE, l2, C=0,001)** | **0,208 ± 0,022** (ROC-AUC 0,716) |
+| Varsayılan (lbfgs, l2, C=1), dengeleme yok | 0,199 |
+| Varsayılan + class_weight | 0,200 |
+| Varsayılan + SMOTE | 0,185 |
+| **Seçilen (yok, l1, C=0,01)** | **0,2085 ± 0,029** (ROC-AUC 0,719) |
 
-Arama dengeleme yok ve class_weight'te skoru std'nin altında artırıyor (+0,010, +0,008). SMOTE'ta kazanç +0,022 (≈ bir std): SMOTE ancak güçlü düzenlileştirmeyle diğerlerinin düzeyine çıkıyor.
+Arama dengeleme yok ve class_weight'te skoru std'nin altında artırıyor (+0,010, +0,008). SMOTE'ta kazanç +0,022: SMOTE ancak güçlü düzenlileştirmeyle diğerlerinin düzeyine çıkıyor. Seçilen modelde 28 katsayının 25'i sıfır.
 
-### Parametre başına etki (diğerleri en iyi değerde sabit)
+### Parametre başına etki
 
-Dengeleme (her dengelemenin kendi en iyi ayarı; recall/precision/F1 0,5 eşikte):
+Dengeleme (her dengelemenin kendi en iyi ayarı; recall/F1 0,5 eşikte):
 
-| dengeleme | en iyi ayar | CV PR-AUC | std | recall | precision | F1 | train PR-AUC | train − CV |
-|---|---|---|---|---|---|---|---|---|
-| yok | l1, C=0,01 | 0,2085 | 0,029 | 0,000 | 0,000 | 0,000 | 0,203 | −0,005 |
-| **smote** | **l2, C=0,001** | **0,2075** | 0,022 | 0,624 | 0,146 | 0,237 | 0,208 | 0,001 |
-| class_weight (balanced) | l2, C=0,01 | 0,2073 | 0,025 | 0,644 | 0,151 | 0,245 | 0,214 | 0,006 |
+| dengeleme | en iyi ayar | CV PR-AUC | std | recall | F1 | train PR-AUC | train − CV |
+|---|---|---|---|---|---|---|---|
+| **yok** | **l1, C=0,01** | **0,2085** | 0,029 | 0,000 | 0,000 | 0,203 | −0,005 |
+| smote | l2, C=0,001 | 0,2075 | 0,022 | 0,624 | 0,237 | 0,208 | 0,001 |
+| class_weight (balanced) | l2, C=0,01 | 0,2073 | 0,025 | 0,644 | 0,245 | 0,214 | 0,006 |
 
-En iyi (yok) ile SMOTE farkı 0,001 < 0,005 → eşitlik kuralıyla SMOTE.
-
-C (SMOTE, l2):
+C (yok, l1):
 
 | C | CV PR-AUC | std | train PR-AUC | train − CV |
 |---|---|---|---|---|
-| **0,001** | **0,208** | 0,022 | 0,208 | 0,001 |
-| 0,01 | 0,195 | 0,024 | 0,203 | 0,008 |
-| 0,1 | 0,190 | 0,035 | 0,197 | 0,007 |
-| 1 | 0,185 | 0,035 | 0,195 | 0,010 |
-| 10 | 0,184 | 0,034 | 0,193 | 0,009 |
+| 0,001 | 0,087 | 0,001 | 0,087 | 0,000 |
+| **0,01** | **0,2085** | 0,029 | 0,203 | −0,005 |
+| 0,1 | 0,208 | 0,029 | 0,212 | 0,004 |
+| 1 | 0,201 | 0,023 | 0,227 | 0,026 |
+| 10 | 0,198 | 0,023 | 0,230 | 0,031 |
 
-penalty (SMOTE, C=0,001): **l2 0,208** ± 0,022, l1 0,087 ± 0,001. L1 + C=0,001 bütün katsayıları sıfıra indiriyor (üç dengelemede de 0,087).
+C (yok, l2): 0,001: 0,173 · 0,01: 0,191 · 0,1: 0,205 · 1: 0,199 · 10: 0,198. C (SMOTE, l2): 0,001: 0,2075 · 0,01: 0,195 · 0,1: 0,190 · 1: 0,185 · 10: 0,184.
 
-**Yorum:** 30 adayın 22'si en iyinin bir std içinde. Train − CV farkı en fazla 0,032 (zayıf düzenlileştirme, C ≥ 1), seçilen ayarda 0,001: ezber yok.
+**Yorum:** Üç dengelemenin en iyisi arasındaki fark 0,001, std'nin çok altında. Train − CV farkı en fazla 0,032 (yok, l2, C=10); seçilen ayarda −0,005: ezber yok.
 
-### Test (bu bilgisayarda, eşik 0,444)
+### İç içe (nested) CV
+
+Dış döngü 5 katlı katmanlı (seed 43); her dış katta 30 adaylık arama, aynı seçim kuralıyla yalnızca dış-eğitimde tekrarlanır.
+
+| Dış kat | Seçilen | Dış kat PR-AUC |
+|---|---|---|
+| 1 | yok, l2, C=0,001 | 0,156 |
+| 2 | yok, l2, C=0,001 | 0,162 |
+| 3 | yok, l1, C=0,01 | 0,139 |
+| 4 | yok, l2, C=0,001 | 0,217 |
+| 5 | yok, l2, C=0,001 | 0,198 |
+
+İç içe CV PR-AUC **0,174 ± 0,032**; iç içe olmayan seçilen adayın CV skoru 0,208 (fark +0,034, yaklaşık bir std). Ortalama iç CV skoru 0,182. Dış katların hepsinde dengeleme yapılmadı. 4 katta seçilen L2 + C=0,001, tüm veride sınırın hemen altında kalıp elenen adaydı: seçim sınıra yakın adaylar arasında duyarlı.
+
+### Test (bu bilgisayarda, eşik 0,119)
 
 | Recall | Precision | F1 | ROC-AUC | PR-AUC | Yakalanan | Yanlış alarm |
 |---|---|---|---|---|---|---|
-| 0,792 | 0,145 | 0,244 | 0,765 | 0,250 | 61 / 77 | 361 / 804 |
+| 0,701 | 0,158 | 0,258 | 0,750 | 0,232 | 54 / 77 | 287 / 804 |
 
-CV OOF (havuzlanmış) PR-AUC: 0,195. Aynı eşikte CV: recall 0,801, precision 0,138, 1000 kişide 433 yanlış alarm.
+Aynı eşikte CV (OOF): recall 0,801, precision 0,136, 1000 kişide 441 yanlış alarm; havuzlanmış OOF PR-AUC 0,193, ROC-AUC 0,717. CV'de %80 olan recall testte 0,70'e düşüyor: skorlar dar bir aralıkta toplandığı için eşik veri değişince kayıyor (CV'de eşik 0,10'da recall 0,961 ve 1000 kişide 773 yanlış alarm; 0,15'te recall 0,304). 77 vakalık testte şans payı büyük.
 
 ### Overfitting
 
 | | Değer |
 |---|---|
-| Train − CV PR-AUC (final) | 0,001 (0,208 / 0,208) |
-| Öğrenme eğrisi (eğitim boyutu 281 → 2816) | train 0,246 → 0,209, CV 0,198 → 0,206 |
+| Train − CV PR-AUC (final) | −0,005 (0,203 / 0,208) |
+| Öğrenme eğrisi (eğitim boyutu 281 → 2816) | train 0,092 → 0,203, CV 0,087 → 0,209 |
+
+Öğrenme eğrisi: 281-1295 örnekte CV 0,087 (L1 bütün katsayıları sıfırlıyor, model herkese aynı skoru veriyor); 1802'de 0,113; 2309'da 0,202; 2816'da 0,209. Bu ayar küçük veride çöküyor.
 
 ### Model neye dayanıyor?
 
 | Sıra | Özellik | Katsayı | Odds ratio | SHAP (ort. \|değer\|) |
 |---|---|---|---|---|
-| 1 | AGE | 0,336 | 1,399 | 0,281 |
-| 2 | SEX_female | −0,212 | 0,809 | 0,105 |
-| 3 | comorbidity_count | 0,110 | 1,116 | 0,097 |
-| 4 | DIABP | 0,113 | 1,119 | 0,085 |
-| 5 | mean_arterial_pressure | 0,104 | 1,109 | 0,077 |
-| 6 | SYSBP | 0,082 | 1,086 | 0,060 |
+| 1 | AGE | 0,198 | 1,219 | 0,166 |
+| 2 | mean_arterial_pressure | 0,147 | 1,159 | 0,109 |
+| 3 | comorbidity_count | 0,004 | 1,004 | 0,004 |
 
-Ters işaretliler (DIABETES, PREVCHD, CURSMOKE hafif negatif): çoklu doğrusallık. HEARTRTE negatif: klinik olarak beklenmeyen, nedensel değil. LIME (en yüksek skor): #789, skor 0,853, gerçek inme (62 yaş, 248/130, hipertansiyon öyküsü).
+Diğer 25 özelliğin katsayısı ve SHAP değeri 0. L1 cezası birbirine bağlı tansiyon sütunlarından yalnızca ortalama arter basıncını tutmuş; sıfır katsayı "ilgisiz" demek değil. LIME (en yüksek skor): #789, skor 0,253, gerçek inme (62 yaş kadın, 248/130, hipertansiyon öyküsü, tansiyon ilacı): yaş > 57 (+0,040), diyastolik > 90 (+0,017), sistolik > 144 (+0,016). Test setindeki en yüksek skor bile 0,253.
 
 ## Naive Bayes
 
@@ -127,85 +145,89 @@ Ters işaretliler (DIABETES, PREVCHD, CURSMOKE hafif negatif): çoklu doğrusall
 | dengeleme | yok, SMOTE (aramada); priors=[0.5, 0.5] (bölüm 3'te ayrıca) |
 | var_smoothing | 1e-9 ile 1000 arası, logaritmik 13 değer |
 
-2 × 13 = 26 aday. Süre ~4 sn (notebook tamamı ~50 sn, çoğu KernelExplainer). `priors` aramaya alınmadı: PR-AUC ve ROC-AUC "yok" ile aynı (0,168 / 0,169), sıralamayı değiştirmiyor.
+2 × 13 = 26 aday. Süre ~2 sn (iç içe CV ~4 sn, notebook tamamı ~16 sn). `priors` aramaya alınmadı: PR-AUC ve ROC-AUC "yok" ile aynı (0,168 / 0,169), sıralamayı değiştirmiyor.
 
-### Baseline ve ayarlı model (CV PR-AUC, ortalama ± std)
+### Seçim
+
+En yüksek skor 0,1967 ± 0,028 (yok, var_smoothing=10); sınır 0,1689. 26 adayın 26'sı içeride (en düşük aday, yok + 1e-9, 0,1691). Dengeleme yok kolunda aday olduğu için dengeleme yapılmaz, bu kolda en küçük var_smoothing seçilir: sonuç sklearn'ün varsayılan GaussianNB'si. Skor bu veride hiçbir seçeneği ayırt etmiyor.
+
+### Baseline ve ayarlı model (CV PR-AUC)
 
 | Model | PR-AUC |
 |---|---|
 | Varsayılan (var_smoothing=1e-9), dengeleme yok | 0,169 ± 0,016 |
 | Varsayılan + priors=[0.5, 0.5] | 0,168 |
-| Varsayılan + SMOTE | 0,188 ± 0,019 |
+| Varsayılan + SMOTE | 0,188 |
 | Aramanın en iyisi, dengeleme yok (var_smoothing=10) | 0,197 ± 0,028 |
 | Aramanın en iyisi, SMOTE (var_smoothing=1000) | 0,196 ± 0,025 |
-| **Seçilen (SMOTE, var_smoothing=1)** | **0,193 ± 0,024** (ROC-AUC 0,700) |
+| **Seçilen (yok, var_smoothing=1e-9)** | **0,169 ± 0,016** (ROC-AUC 0,686 ± 0,023) |
 
 ### Parametre başına etki
 
-Dengeleme (her dengelemenin kendi en iyi ayarı; recall/precision/F1 0,5 eşikte):
+var_smoothing (CV PR-AUC, std, train − CV):
 
-| dengeleme | en iyi var_smoothing | CV PR-AUC | std | recall | precision | F1 | train PR-AUC | train − CV |
-|---|---|---|---|---|---|---|---|---|
-| yok | 10 | 0,1967 | 0,028 | 0,000 | 0,000 | 0,000 | 0,191 | −0,005 |
-| **smote** | 1000 | **0,1956** | 0,025 | 0,575 | 0,154 | 0,242 | 0,193 | −0,003 |
+| var_smoothing | yok: PR-AUC | yok: std | yok: recall (0,5) | SMOTE: PR-AUC | SMOTE: std | SMOTE: recall (0,5) |
+|---|---|---|---|---|---|---|
+| 1e-9 … 1e-4 | 0,169 | 0,016 | 0,405 | 0,1875 | 0,0195 | 0,644 |
+| 0,001 | 0,170 | 0,016 | 0,408 | 0,1876 | 0,021 | 0,624 |
+| 0,01 | 0,174 | 0,018 | 0,412 | 0,185 | 0,020 | 0,585 |
+| 0,1 | 0,182 | 0,021 | 0,359 | 0,190 | 0,021 | 0,579 |
+| 1 | 0,186 | 0,023 | 0,180 | 0,193 | 0,024 | 0,562 |
+| 10 | 0,197 | 0,028 | 0,000 | 0,195 | 0,025 | 0,575 |
+| 100 | 0,195 | 0,025 | 0,000 | 0,196 | 0,025 | 0,575 |
+| 1000 | 0,195 | 0,025 | 0,000 | 0,196 | 0,025 | 0,575 |
 
-En iyi (yok) ile SMOTE farkı 0,0011 < 0,005 → eşitlik kuralıyla SMOTE.
-
-var_smoothing:
-
-| var_smoothing | yok: CV PR-AUC | yok: std | SMOTE: CV PR-AUC | SMOTE: std | SMOTE: train − CV |
-|---|---|---|---|---|---|
-| 1e-9 … 1e-4 | 0,169 | 0,016 | 0,1875 | 0,019 | −0,001 |
-| 0,001 | 0,170 | 0,016 | 0,1876 | 0,021 | −0,001 |
-| 0,01 | 0,174 | 0,018 | 0,1850 | 0,020 | 0,000 |
-| 0,1 | 0,182 | 0,021 | 0,1903 | 0,021 | −0,003 |
-| **1** | 0,186 | 0,023 | **0,1933** | 0,024 | −0,003 |
-| 10 | 0,197 | 0,028 | 0,1953 | 0,025 | −0,003 |
-| 100 | 0,195 | 0,025 | 0,1956 | 0,025 | −0,003 |
-| 1000 | 0,195 | 0,025 | 0,1956 | 0,025 | −0,003 |
-
-SMOTE'ta en iyi 0,1956; 0,005 içindekiler 1, 10, 100, 1000 → en küçüğü 1.
-
-Skor yayılımı (SMOTE, CV OOF, kişilerin %5-%95 aralığı): 1000 → 0,499-0,501; 100 → 0,489-0,510; 10 → 0,40-0,60; **1 → 0,08-0,93**.
-
-**Yorum:** 26 adayın hepsi en iyinin bir std içinde. Train − CV ≈ 0 her yerde: NB ezberleyemez.
+Bütün adaylarda train − CV −0,005 ile +0,001 arası: NB ezberleyemez. Dengeleme yokken var_smoothing ≥ 10'da skorlar inme oranına sıkışıyor, 0,5 eşiğinde recall 0.
 
 ### Feature engineering etkisi
 
 | | CV PR-AUC | ROC-AUC |
 |---|---|---|
-| FE açık (final) | 0,193 | 0,700 |
-| FE kapalı | 0,192 | 0,704 |
+| FE açık (final) | 0,169 | 0,686 |
+| FE kapalı | 0,169 | 0,706 |
 
-Tansiyon sütunları arası korelasyon 0,94-0,95; bağımsızlık varsayımı bozuk, ama sıralama değişmiyor.
+Tansiyon sütunları arası korelasyon 0,94-0,95; bağımsızlık varsayımı bozuk. Türetilen sütunlar PR-AUC'yi değiştirmiyor, ROC-AUC'yi 0,020 düşürüyor.
 
-### Test (bu bilgisayarda, eşik 0,275)
+### İç içe (nested) CV
+
+| Dış kat | Seçilen | Dış kat PR-AUC |
+|---|---|---|
+| 1 | yok, 1e-9 | 0,158 |
+| 2 | yok, 1e-9 | 0,167 |
+| 3 | yok, 1e-9 | 0,131 |
+| 4 | yok, 1e-9 | 0,240 |
+| 5 | yok, 1e-9 | 0,171 |
+
+İç içe CV PR-AUC **0,174 ± 0,040**; iç içe olmayan seçilen adayın CV skoru 0,169 (fark −0,004). Her katta aynı model seçildiği için seçim yanlılığı yok. Ortalama iç CV skoru 0,173.
+
+### Test (bu bilgisayarda, eşik 0,0004)
 
 | Recall | Precision | F1 | ROC-AUC | PR-AUC | Yakalanan | Yanlış alarm |
 |---|---|---|---|---|---|---|
-| 0,818 | 0,143 | 0,244 | 0,757 | 0,224 | 63 / 77 | 377 / 804 |
+| 0,870 | 0,136 | 0,236 | 0,769 | 0,245 | 67 / 77 | 425 / 804 |
 
-CV OOF (havuzlanmış) PR-AUC: 0,182. Aynı eşikte CV: recall 0,801, precision 0,129, 1000 kişide 471 yanlış alarm. Olasılıklar kalibre değil (SMOTE önseli 0,5 yapıyor, bağımsızlık varsayımı skorları uçlara itiyor).
+Aynı eşikte CV (OOF): recall 0,801, precision 0,123, 1000 kişide 496 yanlış alarm; havuzlanmış OOF PR-AUC 0,163, ROC-AUC 0,684. Eşik 3 basamağa yuvarlanınca 0,000 görünür. Olasılıklar kalibre değil: CV skorlarında inmesizlerin %70'i < 0,05 ve %11'i > 0,95; inme geçirenlerin %43'ü < 0,05 ve %30'u > 0,95. Bu yüzden %80 recall'a ancak eşiği sıfıra çekerek ulaşılıyor ve testte sağlıklı kişilerin %53'üne alarm veriliyor.
 
 ### Overfitting
 
 | | Değer |
 |---|---|
-| Train − CV PR-AUC (final) | −0,003 (0,190 / 0,193) |
-| Öğrenme eğrisi (eğitim boyutu 281 → 2816) | train 0,276 → 0,189, CV 0,184 → 0,194 |
+| Train − CV PR-AUC (final) | 0,001 (0,170 / 0,169) |
+| Öğrenme eğrisi (eğitim boyutu 281 → 2816) | train 0,241 → 0,170, CV 0,165 → 0,169 |
 
 ### Model neye dayanıyor?
 
 | Sıra | Özellik | SHAP (ort. \|değer\|, olasılık) | Sınıf ortalaması farkı (std) |
 |---|---|---|---|
-| 1 | AGE | 0,050 | 0,679 |
-| 2 | SYSBP | 0,046 | 0,646 |
-| 3 | mean_arterial_pressure | 0,044 | 0,639 |
-| 4 | comorbidity_count | 0,042 | 0,547 |
-| 5 | DIABP | 0,037 | 0,563 |
-| 6 | pulse_pressure | 0,037 | 0,516 |
+| 1 | SYSBP | 0,036 | 0,656 |
+| 2 | mean_arterial_pressure | 0,032 | 0,647 |
+| 3 | pulse_pressure | 0,029 | 0,527 |
+| 4 | PREVHYP | 0,026 | 0,273 |
+| 5 | BPMEDS | 0,026 | - |
+| 6 | DIABP | 0,025 | 0,569 |
+| 9 | AGE | 0,018 | 0,679 |
 
-Dört tansiyon sütununun dördü ilk altıda (bilgiyi birkaç kez sayma). LIME (en yüksek skor): #678, skor 1,000, **inme yok** (64 yaş, sistolik 176, diyabet, hipertansiyon öyküsü): aşırı güvenin örneği. SHAP'ta çok yüksek glukozlu bir hasta için glukoz tek başına +0,33.
+Dört tansiyon sütununun dördü SHAP'ta ilk altıda (bilgiyi birkaç kez sayma); yaş SHAP'ta 9. sırada, oysa sınıf ortalaması farkında birinci. LIME (en yüksek skor): #438, skor 1,000, **inme yok** (63 yaş kadın, 221/118, tansiyon ilacı, koroner hastalık, anjina, hipertansiyon öyküsü): aşırı güvenin örneği. SHAP'ta nadir 0/1 özellikler (tansiyon ilacı, kalp krizi, diyabet) ve çok yüksek glukoz tek başına ≈ +0,3 ile +0,7 katkı veriyor.
 
 ## Tek hasta açıklaması (LR bölüm 9.1, NB bölüm 11.1)
 
@@ -213,60 +235,55 @@ Dört tansiyon sütununun dördü ilk altıda (bilgiyi birkaç kez sayma). LIME 
 
 | | Yakalanan inme | Kaçırılan inme | Yanlış alarm |
 |---|---|---|---|
-| LR, eşik 0,444 | #734, skor 0,652: 66 yaş erkek, koroner hastalık + kalp krizi + hipertansiyon öyküsü, tansiyon 117/76. Yaş +0,62, hastalık sayısı +0,31 (log-odds) | #165, skor 0,382: 43 yaş erkek, koroner hastalık + anjina, hipertansiyon yok, nabız 95. Yaş −0,26, nabız −0,12. Kaçırılan 16 hastanın skoru 0,31-0,44 | #697, skor 0,551: 62 yaş kadın, hipertansiyon öyküsü, 137/85. Yaş +0,47; kadın −0,21, eğitim −0,15 |
-| NB, eşik 0,275 | #591, skor 0,783: 56 yaş erkek, hipertansiyon öyküsü, 147/96. LIME: sistolik > 144 (+0,39) | #189, skor 0,186: 39 yaş kadın, 127,5/86,5, öykü yok. Yaş −0,52 (log-odds). Kaçırılan 14 hastanın skoru 0,13-0,27 | #347, skor 0,547: 56 yaş kadın, tanısız 142/94, BMI 31. LIME: diyastolik > 90 (+0,14) |
+| LR, eşik 0,119 | #352, skor 0,156: 64 yaş kadın, hipertansiyon öyküsü, 145/85. Yaş +0,323 (log-odds), ortalama arter basıncı +0,053 | #428, skor 0,105: 47 yaş kadın, günde 20 sigara, 128/85, öykü yok. Yaş −0,064. Kaçırılan 23 hastanın skoru 0,089-0,118 | #590, skor 0,138: 66 yaş erkek, koroner hastalık + kalp krizi, 128/65. Yaş +0,369; kalp hastalığı öyküsü kullanılmıyor |
+| NB, eşik 0,0004 | #367, skor 0,843: 62 yaş erkek, hipertansiyon öyküsü, 156/91, obez. Obez +1,155, yaş +0,806, öykü +0,712 (log-odds) | #286, skor 0,0001: 59 yaş erkek, 114/67, öykü yok. Normal tansiyon aşaması −2,571. Kaçırılan 10 hastanın skoru ≈ 0,000 | #37, skor 0,048: 51 yaş kadın, tedavisiz hipertansiyon, 146/77. Skor eşikten çok yüksek (eşik 0,0004) |
+
+LR'de LIME aynı yönü gösteriyor, ama katsayısı sıfır olan özelliklere küçük ağırlıklar veriyor (yaklaşık gürültü). NB'de LIME en büyük ağırlıkları "ilaç / diyabet / kalp krizi yok" koşullarına veriyor ve BMI'ı hiç göstermiyor; ayrıştırma ile sıralaması farklı, hasta düzeyinde ayrıştırma esas alınmalı.
 
 ## Özellik çıkarma (LR bölüm 9.2, NB bölüm 11.2)
 
-DT/RF ile aynı tasarım; tek fark: çıkarma adımı `encode`'dan hemen sonra, **SMOTE'tan önce** (SMOTE komşuları bütün sütunlarla seçtiği için). Eşik her satırda %80 recall kuralıyla OOF'tan yeniden seçilir.
+DT/RF ile aynı tasarım; tek fark: çıkarma adımı `encode`'dan hemen sonra, olası bir SMOTE adımından önce. Eşik her satırda %80 recall kuralıyla OOF'tan yeniden seçilir.
 
 Logistic Regression:
 
 | Çıkarılan | CV PR-AUC | ROC-AUC | Eşik | Precision (OOF) | 1000 kişide yanlış alarm |
 |---|---|---|---|---|---|
-| Hiçbiri (final) | 0,208 ± 0,022 | 0,716 | 0,444 | 0,138 | 433 |
-| AGE | 0,185 ± 0,024 | 0,674 | 0,412 | 0,117 | 526 |
-| AGE + comorbidity_count (bileşenler kalır) | 0,184 ± 0,033 | 0,663 | 0,416 | 0,113 | 548 |
-| AGE + eşlik eden hastalık (4 sütun) | 0,185 ± 0,032 | 0,663 | 0,415 | 0,112 | 550 |
-| Tansiyon kümesi | 0,180 ± 0,027 | 0,711 | 0,449 | 0,134 | 449 |
-| AGE + tansiyon kümesi | 0,146 ± 0,022 | 0,657 | 0,438 | 0,119 | 516 |
+| Hiçbiri (final) | 0,208 ± 0,029 | 0,719 | 0,119 | 0,136 | 441 |
+| AGE | 0,188 ± 0,029 | 0,662 | 0,115 | 0,113 | 546 |
+| AGE + comorbidity_count (bileşenler kalır) | 0,190 ± 0,032 | 0,661 | 0,116 | 0,116 | 530 |
+| AGE + eşlik eden hastalık (4 sütun) | 0,190 ± 0,032 | 0,661 | 0,116 | 0,116 | 530 |
+| Tansiyon kümesi (8 sütun) | 0,175 ± 0,016 | 0,710 | 0,119 | 0,136 | 445 |
+| AGE + tansiyon kümesi | 0,131 ± 0,012 | 0,645 | 0,114 | 0,097 | 666 |
+
+Recall (OOF) 0,801 (son satırda 0,827; tansiyon kümesi satırında 0,804).
 
 Naive Bayes:
 
 | Çıkarılan | CV PR-AUC | ROC-AUC | Eşik | Precision (OOF) | 1000 kişide yanlış alarm |
 |---|---|---|---|---|---|
-| Hiçbiri (final) | 0,193 ± 0,024 | 0,700 | 0,275 | 0,129 | 471 |
-| AGE | 0,182 ± 0,025 | 0,675 | 0,258 | 0,118 | 522 |
-| AGE + comorbidity_count (bileşenler kalır) | 0,177 ± 0,024 | 0,666 | 0,294 | 0,114 | 543 |
-| AGE + eşlik eden hastalık (4 sütun) | 0,178 ± 0,027 | 0,663 | 0,302 | 0,113 | 547 |
-| Tansiyon kümesi | 0,168 ± 0,018 | 0,701 | 0,448 | 0,137 | 437 |
-| AGE + tansiyon kümesi | 0,147 ± 0,020 | 0,651 | 0,420 | 0,112 | 549 |
+| Hiçbiri (final) | 0,169 ± 0,016 | 0,686 | 0,000 | 0,123 | 496 |
+| AGE | 0,164 ± 0,014 | 0,669 | 0,000 | 0,109 | 569 |
+| AGE + comorbidity_count (bileşenler kalır) | 0,163 ± 0,015 | 0,668 | 0,001 | 0,109 | 571 |
+| AGE + eşlik eden hastalık (4 sütun) | 0,169 ± 0,013 | 0,662 | 0,002 | 0,109 | 568 |
+| Tansiyon kümesi (8 sütun) | 0,158 ± 0,016 | 0,688 | 0,004 | 0,128 | 475 |
+| AGE + tansiyon kümesi | 0,147 ± 0,014 | 0,650 | 0,004 | 0,113 | 546 |
 
 Recall (OOF) her satırda 0,801.
 
-**Yorum:** Dört modelde (LR, NB, DT, RF) aynı tablo: yaş tek başına çıkarılınca düşüş ≈ bir std, yaş + tansiyon birlikte çıkarılınca belirgin (LR'de ≈ üç std). NB'de tansiyon kümesi çıkarılınca PR-AUC düşüyor ama yanlış alarm azalıyor (471 → 437): tansiyonu altı kez saymanın yarattığı aşırı güven kalkıyor.
+**Yorum:** LR'de yaş tek başına çıkarılınca düşüş bir std'den küçük, yaş + tansiyon birlikte çıkarılınca belirgin (≈ üç std): iki grup birbirinin yedeği. NB'de bütün farklar std düzeyinde; tansiyon kümesi çıkarılınca PR-AUC düşüyor ama yanlış alarm azalıyor (496 → 475), tansiyonu birçok sütundan birçok kez saymanın yarattığı aşırı güven kalkıyor olabilir.
 
 ## LR ve NB karşılaştırması
 
 | | LR | NB |
 |---|---|---|
-| Final ayar | SMOTE, l2, C=0,001 | SMOTE, var_smoothing=1 |
-| CV PR-AUC | 0,208 ± 0,022 | 0,193 ± 0,024 |
-| CV ROC-AUC | 0,716 ± 0,034 | 0,700 ± 0,025 |
-| Test PR-AUC / ROC-AUC | 0,250 / 0,765 | 0,224 / 0,757 |
-| Test yakalanan / yanlış alarm | 61/77, 361 | 63/77, 377 |
-| Train − CV | 0,001 | −0,003 |
-| Kat başına eğitim süresi | 0,02 sn | 0,01 sn |
+| Final ayar | yok, l1, C=0,01 | yok, var_smoothing=1e-9 |
+| CV PR-AUC | 0,208 ± 0,029 | 0,169 ± 0,016 |
+| CV ROC-AUC | 0,719 ± 0,021 | 0,686 ± 0,023 |
+| İç içe CV PR-AUC | 0,174 ± 0,032 | 0,174 ± 0,040 |
+| Test PR-AUC / ROC-AUC | 0,232 / 0,750 | 0,245 / 0,769 |
+| Test yakalanan / yanlış alarm | 54/77, 287 | 67/77, 425 |
+| Çalışma eşiği | 0,119 | 0,0004 |
+| Train − CV | −0,005 | 0,001 |
+| Kat başına eğitim süresi | 0,01 sn | < 0,01 sn |
 
-LR biraz önde (PR-AUC farkı 0,015, std içinde) ve olasılıkları daha anlamlı.
-
-## Yapılmayanlar
-
-DT ve RF notebook'larındaki test bootstrap aralıkları ve iç içe (nested) CV LR ve NB'de yapılmadı (ödevde ve hocanın listesinde istenmiyor).
-
-## Final çalıştırma için kontrol
-
-1. `01_data_preprocessing` önce çalışır, `data/train.csv` ve `data/test.csv` üretir (aynı seed → aynı bölme).
-2. `05_model_lr` ve `05_model_nb` baştan sona çalışır; seçilen parametreler yukarıdakilerle aynı mı bakılır (notebook çıktısında "Seçilen:" satırı).
-3. CV ve test sayıları yukarıdakilerle karşılaştırılır; küçük farklar (sürüm, işlemci) beklenir, seçim değişirse not edilir.
-4. Sonra `09_model_comparison` çalışır. Not: 09 LR'yi `{"model", "threshold"}` sözlüğü olarak, NB'yi pipeline olarak yükler; ikisi de desteklenir.
+İç içe CV'de iki model eşit. NB'nin testte daha yüksek recall'u, eşiği 0,0004'e çekip sağlıklı kişilerin %53'üne (LR'de %36) alarm vermesinden geliyor; NB kararlı bir çalışma noktası sunmuyor.
