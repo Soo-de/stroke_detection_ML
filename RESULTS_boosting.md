@@ -1,6 +1,6 @@
 # XGBoost ve LightGBM: sonuçlar ve final çalıştırma notu
 
-Bu dosya ekip içi kayıt (`RESULTS_dt_rf.md` ile aynı amaç). Eğitilmiş modeller (`models/*.joblib`) repoya konmaz; final çalıştırmada tüm modeller aynı ortamda yeniden eğitilir ve sonuçlar buradakilerle karşılaştırılır.
+Bu dosya ekip içi kayıt (`RESULTS_dt_rf.md` ile aynı amaç). Eğitilmiş en iyi parametreli modeller (`models/*.joblib`) repoya konur; final çalıştırmada tüm modeller aynı ortamda yeniden eğitilir ve sonuçlar buradakilerle karşılaştırılır.
 
 - Notebook'lar: `notebooks/08_model_xgb.ipynb`, `notebooks/08_model_lgbm.ipynb`
 - Kayıt tarihi: 2026-11-30, branch `boosting-revizyon` (main `7a56337` üstünde)
