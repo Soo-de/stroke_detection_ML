@@ -1,8 +1,9 @@
 # Stroke Detection
 
-Makine Öğrenmesi dersi proje ödevi. Bir kişinin sağlık ve yaşam tarzı bilgilerinden geçmişte inme
-geçirip geçirmediğini tahmin eden sınıflandırma modelleri kuruyor, farklı modelleri karşılaştırıyor ve
-modellerin kararlarını açıklanabilir yapay zeka ile yorumluyoruz.
+Makine Öğrenmesi dersi proje ödevi. Rutin sağlık kontrolünde ölçülen değerlerden
+(yaş, tansiyon, kolesterol, diyabet, sigara, vücut kitle indeksi gibi) bir kişinin ileride inme geçirme
+riskini tahmin eden sınıflandırma modelleri kuruyor, farklı modelleri karşılaştırıyor ve modellerin
+kararlarını açıklanabilir yapay zeka ile yorumluyoruz.
 
 ## Neden inme?
 
@@ -21,3 +22,10 @@ Problemin iki zorluğu projenin yönünü belirliyor:
   ne kadar yakaladığımızla ve bunun kaç yanlış alarma mal olduğuyla ölçüyoruz.
 - **Gerekçesiz karar tıpta işe yaramaz.** "Risklisin" diyen bir modelin nedenini de söyleyebilmesi
   gerekiyor. Açıklanabilir yapay zeka bu projede bir ek değil, sorunun yarısı.
+
+## Kimin için?
+
+Rutin sağlık kontrolü yapan hekimler için: aile hekimliği, hastane check-up birimleri ve dahiliye
+poliklinikleri. Model yalnızca kontrolde zaten ölçülen değerleri kullanır, ek tetkik ya da ek maliyet
+gerektirmez. Riskli çıkan kişi ileri tetkike veya önleyici takibe yönlendirilir; hekim, modelin bu
+kişiyi neden riskli bulduğunu açıklanabilir yapay zeka çıktısından görür.
